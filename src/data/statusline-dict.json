@@ -378,7 +378,7 @@
     {
       "name": "auto-best-practices",
       "source": "https://code.claude.com/docs/en/best-practices",
-      "fetched": "2026-11-02",
+      "fetched": "2026-12-07",
       "entries": [
         {
           "headline": "Claude Code in the cloud",
@@ -402,7 +402,7 @@
           "after": null
         },
         {
-          "headline": "To let commands run safely without you approving each one, new terminal and VS Code sessions start in [auto mode](/docs/en/permission-modes#eliminate-prompts-with-auto-mode), where a classifier reviews anything risky before it runs.",
+          "headline": "To let commands run without you approving each one, new terminal and VS Code sessions start in [auto mode](/docs/en/permission-modes#eliminate-prompts-with-auto-mode).",
           "tier": 1,
           "category": "permissions",
           "before": null,
@@ -689,14 +689,14 @@
           "after": null
         },
         {
-          "headline": "The `Read` rule _does_ catch `cat .env`, because Claude Code recognizes the [common file-reading commands](/docs/en/permissions#read-and-edit).",
+          "headline": "Claude Code also applies the `Read` rule to [some Bash commands](/docs/en/permissions#what-read-and-edit-rules-cover), such as `cat .env`.",
           "tier": 1,
           "category": "permissions",
           "before": null,
           "after": null
         },
         {
-          "headline": "It won’t catch a script that opens the file.",
+          "headline": "The rule doesn’t apply to a script that opens the file.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -899,28 +899,21 @@
           "after": null
         },
         {
-          "headline": "[`--bare`](/docs/en/headless#start-faster-with-bare-mode) skips hooks, skills, plugins, MCP servers, and `CLAUDE.md` files, the repo’s as well as the machine’s, so the run does the same thing wherever it runs. It also never touches your claude.ai login: auth comes from `ANTHROPIC_API_KEY`, an `apiKeyHelper` in the file you pass with `--settings`, or your cloud provider’s credentials.",
+          "headline": "[`--bare`](/docs/en/headless#start-faster-with-bare-mode) skips your hooks, skills, MCP servers, and `CLAUDE.md` files from the repo and your home directory. Set `ANTHROPIC_API_KEY`, pass an [`apiKeyHelper`](/docs/en/settings-reference#apikeyhelper) in the `--settings` file, or use your cloud provider’s credentials, because bare mode doesn’t use your claude.ai login.",
           "tier": 1,
           "category": "general",
           "before": null,
           "after": null
         },
         {
-          "headline": "When you exit an unnamed worktree session, Claude Code [removes the worktree](/docs/en/worktrees#clean-up-worktrees) if there’s nothing in it. For a named session, or one with changes, it asks what to do.",
+          "headline": "When you exit an unnamed worktree session, Claude Code [can remove a worktree it created with git](/docs/en/worktrees#clean-up-worktrees) if `git status` is clean and there are no new commits. Otherwise, or if you named the session with [`-n` or `/rename`](/docs/en/sessions#name-your-sessions), Claude Code asks first.",
           "tier": 2,
           "category": "general",
           "before": null,
           "after": null
         },
         {
-          "headline": "Subagent worktrees disappear when the subagent finishes without changes.",
-          "tier": 1,
-          "category": "exploration",
-          "before": null,
-          "after": null
-        },
-        {
-          "headline": "Subagent and background-session worktrees that do get left behind are swept once they’re older than `cleanupPeriodDays` and hold no work.",
+          "headline": "Subagent and background-session worktrees that get left behind [can be removed automatically](/docs/en/worktrees#clean-up-subagent-and-background-session-worktrees) once they’re older than `cleanupPeriodDays` and hold no work.",
           "tier": 1,
           "category": "exploration",
           "before": null,
@@ -973,10 +966,17 @@
     {
       "name": "auto-slash-commands",
       "source": "https://code.claude.com/docs/en/commands",
-      "fetched": "2026-11-02",
+      "fetched": "2026-12-07",
       "entries": [
         {
-          "headline": "/add-dir — Add a working directory for file access during the current session.",
+          "headline": "/access — Open a read-only list of the verification programs your account is in, such as the Cyber Verification Program.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/add-dir — Add a working directory for file access.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1095,6 +1095,13 @@
           "after": null
         },
         {
+          "headline": "/claude-approvals — Edit, explain, or tune a Claude Approvals policy file or classifier.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
           "headline": "/claude-in-chrome — Have Claude carry out a task in your browser, such as testing a page, filling a form, or reading console logs, through Claude in Chrome.",
           "tier": 2,
           "category": "general",
@@ -1130,7 +1137,7 @@
           "after": null
         },
         {
-          "headline": "/config — Open the Settings interface to adjust theme, model, output style, and other preferences.",
+          "headline": "/config — Open the Settings interface to adjust preferences.",
           "tier": 3,
           "category": "general",
           "before": null,
@@ -1193,7 +1200,7 @@
           "after": null
         },
         {
-          "headline": "/design-sync — Convert your repo’s React design system and upload it to Claude Design, so designs it produces use your real components.",
+          "headline": "/design-sync — Publish your repo’s React design system to claude.ai as a Design System artifact.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1410,6 +1417,13 @@
           "after": null
         },
         {
+          "headline": "/motion — Make a new animation from your brief as a Claude Motion artifact, for example /motion an explainer of how our deploy pipeline works.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
           "headline": "/output-style — List output styles or switch to one, for example /output-style concise.",
           "tier": 2,
           "category": "general",
@@ -1466,7 +1480,7 @@
           "after": null
         },
         {
-          "headline": "/privacy-settings — View and update your privacy settings.",
+          "headline": "/privacy-settings — View and update your privacy settings or get a link to them on claude.ai.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1620,6 +1634,20 @@
           "after": null
         },
         {
+          "headline": "/ship — Commit and push your work where /ship can, open a GitHub pull request for your branch if it has none, then review the change.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/ship — Alias for /code-review",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
           "headline": "/simplify — Review the changed code for cleanup opportunities and apply the fixes.",
           "tier": 2,
           "category": "general",
@@ -1669,7 +1697,14 @@
           "after": null
         },
         {
-          "headline": "/stickers — Order Claude Code stickers",
+          "headline": "/steward — Watch your open GitHub pull request in this session and push fixes for review feedback and failing checks, without the review that /ship runs first.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/stickers — Check Claude Code sticker availability",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1725,7 +1760,7 @@
           "after": null
         },
         {
-          "headline": "/tui — Set the terminal UI renderer and relaunch into it with your conversation intact.",
+          "headline": "/tui — Set the terminal UI renderer and relaunch into it.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1796,6 +1831,13 @@
         },
         {
           "headline": "/web-setup — Connect your GitHub account for cloud sessions using your local gh CLI credentials",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/whiteboard — Make a new whiteboard from your brief as a Claude Whiteboards artifact, for example /whiteboard a service map of the checkout flow.",
           "tier": 2,
           "category": "general",
           "before": null,
