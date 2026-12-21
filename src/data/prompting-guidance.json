@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-12T01:45:19.412Z",
+  "generatedAt": "2026-12-21T10:15:48.012Z",
   "modelPatterns": [
     {
       "pattern": "(?:fable|mythos)[-_. ]?5[-_. ]?2(?!\\d)(?![-_. ]?\\d{1,2}(?!\\d))",
@@ -52,8 +52,8 @@
     "base": {
       "label": "",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
-      "fetchedAt": "2026-11-12T01:45:15.360Z",
-      "contentHash": "2705dc2b32d38b1f",
+      "fetchedAt": "2026-12-21T10:15:45.171Z",
+      "contentHash": "dcc4a34e1f90da73",
       "tips": [
         {
           "headline": "モデル固有のガイダンス",
@@ -84,6 +84,10 @@
           "detail": "大きなドキュメントやデータの多い入力（2万トークン以上）を扱う場合は、最良の結果を得るためにプロンプトを慎重に構造化してください。 長文データを先頭に置く： 長いドキュメントや入力は、クエリ、指示、例よりも上、つまりプロンプトの先頭付近に配置してください。これにより、すべてのモデルでパフォーマンスが向上します。"
         },
         {
+          "headline": "モデルの自己認識",
+          "detail": "アプリケーション内でClaudeに自身を正しく識別させるには、お使いのモデルの名前を入れて次のプロンプトを使用してください。"
+        },
+        {
           "headline": "コミュニケーションスタイルと冗長性",
           "detail": "Claudeの最新モデルは、以前のモデルと比べてより簡潔で自然なコミュニケーションスタイルを持っています。 より直接的で根拠に基づく： 自画自賛的な更新ではなく、事実に基づいた進捗報告を提供します より会話的： やや流暢で口語的になり、機械的な印象が薄れています 冗長性が低い： 別途指示がない限り、効率のために詳細な要約を省略することがあります"
         },
@@ -98,18 +102,14 @@
         {
           "headline": "プリフィル応答からの移行",
           "detail": "Claude 4.6モデルおよびClaude Mythos Preview以降、最後のアシスタントターンでのプリフィル応答（Claudeが続きを書くための部分的なアシスタントメッセージを提供すること）はサポートされなくなりました。これらのモデルに対してプリフィルされたアシスタントメッセージを含むリクエストは400エラーを返します。"
-        },
-        {
-          "headline": "ツールの利用",
-          "detail": "Claudeの最新モデルは正確な指示追従のために訓練されており、特定のツールを使用するよう明示的に指示することで恩恵を受けます。「いくつか変更を提案してもらえますか」と言うと、変更を加えることがあなたの意図であったとしても、Claudeは実装するのではなく提案を提供することがあります。ツールの定義方法とツールトリガーのトラブルシューティングについては、Claudeでのツール使用を参照してください。"
         }
       ]
     },
     "fable-5-2": {
       "label": "Fable 5.2のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md",
-      "fetchedAt": "2026-11-12T01:45:15.642Z",
-      "contentHash": "3a28f11f53a93b3a",
+      "fetchedAt": "2026-12-21T10:15:45.360Z",
+      "contentHash": "dceb9a927ac39bd9",
       "tips": [
         {
           "headline": "エフォートを調整する",
@@ -145,7 +145,7 @@
         },
         {
           "headline": "セーフガードによる拒否",
-          "detail": "Claude Fable 5.2は、リクエストを拒否する可能性のある安全性分類器を実行します。拒否されたリクエストはstopreason: \"refusal\"を返し、stopdetails.categoryが拒否カテゴリを示します： cyber：リクエストが、マルウェアやエクスプロイトの開発など、サイバー上の危害を可能にする可能性がある。 bio：リクエストが、危険な実験手法など、生物学的な危害を可能にする可能性がある。"
+          "detail": "Claude Fable 5.2は、リクエストを拒否する可能性のある安全性分類器を実行します。拒否されたリクエストはstopreason: \"refusal\"を返し、stopdetails.categoryが拒否カテゴリを示します： cyber：リクエストが、マルウェアやエクスプロイトの開発など、サイバー上の危害を可能にする可能性がある。"
         },
         {
           "headline": "どこから始めるか",
@@ -155,8 +155,8 @@
       "changes": {
         "label": "Fable 5.1→5.2",
         "sourceUrl": "https://platform.claude.com/docs/ja/models/fable-5-2/whats-new-fable-5-2.md",
-        "fetchedAt": "2026-11-12T01:45:15.981Z",
-        "contentHash": "f6c9df2a64cd386b",
+        "fetchedAt": "2026-12-21T10:15:45.575Z",
+        "contentHash": "c361d34127854560",
         "tips": [
           {
             "headline": "思考を減らすよう求めるプロンプトの記述では、medium以上のeffortでモデルの思考は止まり…",
@@ -188,8 +188,8 @@
     "fable-5-1": {
       "label": "Fable 5.1のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md",
-      "fetchedAt": "2026-11-12T01:45:16.293Z",
-      "contentHash": "bd23b04fc79ab852",
+      "fetchedAt": "2026-12-21T10:15:45.769Z",
+      "contentHash": "838d0c9abf029588",
       "tips": [
         {
           "headline": "すべてのエフォートレベルを検討する",
@@ -205,7 +205,7 @@
         },
         {
           "headline": "会話履歴を追記専用に保つ",
-          "detail": "各アシスタントターンは、思考ブロックを含め、APIが返したとおりの形で履歴に追加し、リクエスト間で以前のターンを編集しないでください。思考ブロックが有効なのは、それより前のすべてが変更されていない場合のみです。これにはシステムプロンプト、ツールリスト、およびそれ以前のすべてのメッセージが含まれます。"
+          "detail": "各アシスタントターンは、思考ブロックを含め、APIが返したとおりの形で履歴に追加し、リクエスト間で以前のターンを編集しないでください。APIのプレフィックスチェックが思考ブロックを通過させるのは、それより前のすべてが変更されていない場合のみです。これにはシステムプロンプト、ツールリスト、およびそれ以前のすべてのメッセージが含まれます。"
         },
         {
           "headline": "文章の密度",
@@ -213,7 +213,7 @@
         },
         {
           "headline": "チャットでのフォーマット",
-          "detail": "以前のモデルはチャットで箇条書きや太字を多用しすぎており、多くのプロンプトにはそれを抑えるために書かれたフォーマット抑制のルールが含まれています。Claude Fable 5.1は逆の傾向があり、太字の使用が少なく、見出し、リスト、引用符を使う可能性も低くなっています。プロンプトにフォーマット抑制の文言が含まれている場合は、それを削除するか、次のように特定のフォーマットが適切な場合を述べるルールに置き換えてください。"
+          "detail": "以前のモデルはチャットで箇条書きや太字を多用しすぎており、多くのプロンプトにはそれを抑えるために書かれたフォーマット抑制のルールが含まれています。Claude Fable 5.1は逆の傾向があり、太字の使用が少なく、見出し、リスト、引用符を使う可能性も低くなっています。"
         },
         {
           "headline": "取得したソースの引用",
@@ -244,7 +244,7 @@
     "fable-5": {
       "label": "Fable 5のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-fable-5.md",
-      "fetchedAt": "2026-11-12T01:45:16.574Z",
+      "fetchedAt": "2026-12-21T10:15:46.039Z",
       "contentHash": "adf4b4700a2e6ae2",
       "tips": [
         {
@@ -300,8 +300,8 @@
     "opus-5-5": {
       "label": "Opus 5.5のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md",
-      "fetchedAt": "2026-11-12T01:45:16.859Z",
-      "contentHash": "9ce25ba8bf271866",
+      "fetchedAt": "2026-12-21T10:15:46.200Z",
+      "contentHash": "cdb49bcd0cd82e5a",
       "tips": [
         {
           "headline": "プロンプティングに関連する機能",
@@ -321,7 +321,7 @@
         },
         {
           "headline": "セーフガードによる拒否",
-          "detail": "Claude Opus 5.5は、生物学、サイバーセキュリティ、推論抽出などを対象とした安全性分類器を実行します。 生物学： 生物学のセーフガードはClaude Fable 5.1と同じであり、Claude Opus 5から移行する場合は新しいものです。日常的な健康や教育に関する質問は影響を受けません。"
+          "detail": "Claude Opus 5.5は、生物学、サイバーセキュリティ、暗号、推論抽出などを対象とした安全性分類器を実行します。 生物学： 生物学のセーフガードは、Claude Opus 5が回答するリクエストを拒否する場合があります。日常的な健康や教育に関する質問は影響を受けません。生物学の分類器が組織のライフサイエンス業務をブロックする場合は、Life Sciences Verification Programに申請してください。"
         },
         {
           "headline": "ユーザー向けの進捗更新",
@@ -333,7 +333,7 @@
         },
         {
           "headline": "マルチエージェントハーネス向けの時間シグナル",
-          "detail": "Claude Opus 5.5は経過時間に関する情報に非常によく反応し、サブエージェントに委任するリードエージェントなどのマルチエージェント構成では、これを利用して並列化を改善し作業を高速化できます。タスクにかかるべき時間を見積もれる場合は、モデルに時間予算を与えてください。ハーネスがモデルに返す各メッセージの末尾に、その予算に対する経過時間を秒単位で示す短い行（たとえばelapsed 340s / 1200s）を追加させます。"
+          "detail": "Claude Opus 5.5は経過時間に関する情報に非常によく反応します。サブエージェントに委任するリードエージェントなどのマルチエージェント構成では、これを利用して並列化を改善し作業を高速化できます。"
         },
         {
           "headline": "チャットのシステムプロンプトにおける思考の指示",
@@ -355,8 +355,8 @@
       "changes": {
         "label": "Opus 5→5.5",
         "sourceUrl": "https://platform.claude.com/docs/ja/models/opus-5-5/whats-new-opus-5-5.md",
-        "fetchedAt": "2026-11-12T01:45:17.218Z",
-        "contentHash": "4937c179c7facde2",
+        "fetchedAt": "2026-12-21T10:15:46.406Z",
+        "contentHash": "25da2875b48ad4af",
         "tips": [
           {
             "headline": "デフォルトのエフォートはmediumです",
@@ -368,11 +368,11 @@
           },
           {
             "headline": "ツール呼び出し間のテキストが思考ブロックで返される",
-            "detail": "モデルがツール呼び出しの間に書く短いメモは、textブロックではなく進捗更新のthinkingブロックとして届きます。そのため、デフォルトのdisplay: \"omitted\"では、それらをユーザーにストリーミングするアプリケーションは、エラーなしにツール呼び出しの間は何も表示されなくなります。移行ガイドではツール呼び出し間のテキストを受け取る方法を説明しており、ユーザー向けの進捗更新ではそれらをより多く求める方法を扱っています。"
+            "detail": "モデルがツール呼び出しの間に書くメモは、通常、textブロックではなく進捗更新のthinkingブロックとして届きます。デフォルトのdisplay: \"omitted\"では、それらをユーザーにストリーミングするアプリケーションでは、エラーが出ないまま、ツール呼び出しの間にテキストが表示されなくなります。移行ガイドではツール呼び出し間のテキストを受け取る方法を説明しています。"
           },
           {
             "headline": "セーフガードカテゴリの追加",
-            "detail": "モデルはサイバーセキュリティ分類器に加えて、生物学の安全性分類器を実行します。Claude Opus 5と同様に、内部推論をレスポンステキストで再現するよう促すリクエストは、reasoningextractionカテゴリで拒否される場合があります。"
+            "detail": "このモデルはfrontierllmカテゴリを返す場合がありますが、Claude Opus 5は返しません。どちらのモデルもbioを返しますが、Claude Opus 5.5の生物学セーフガードは、Claude Opus 5が回答するリクエストを拒否する場合があります。"
           },
           {
             "headline": "チャート、図、スクリーンショットの読み取り精度の向上",
@@ -384,7 +384,7 @@
     "opus-5": {
       "label": "Opus 5のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-opus-5.md",
-      "fetchedAt": "2026-11-12T01:45:17.503Z",
+      "fetchedAt": "2026-12-21T10:15:46.808Z",
       "contentHash": "83069fa662cde354",
       "tips": [
         {
@@ -428,8 +428,8 @@
     "opus-4-8": {
       "label": "Opus 4.8のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md",
-      "fetchedAt": "2026-11-12T01:45:17.795Z",
-      "contentHash": "f03ed07a2f303c2c",
+      "fetchedAt": "2026-12-21T10:15:46.996Z",
+      "contentHash": "eb2c698e9a1c984b",
       "tips": [
         {
           "headline": "応答の長さと冗長性",
@@ -480,8 +480,8 @@
     "sonnet-5-5": {
       "label": "Sonnet 5.5のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md",
-      "fetchedAt": "2026-11-12T01:45:18.089Z",
-      "contentHash": "4cb0f5f9a1b24678",
+      "fetchedAt": "2026-12-21T10:15:47.185Z",
+      "contentHash": "4bc9258ed433617b",
       "tips": [
         {
           "headline": "エフォートを調整する",
@@ -500,8 +500,20 @@
           "detail": "このセクションは、数ステップの推論が必要なタスクに対して、Claude Sonnet 5.5にJSONでの回答を求める場合に適用されます。例としては、ドキュメントから数値を合計する、ルールを適用する、項目をランク付けするなどがあります。このようなタスクでは、特にlowおよびmediumエフォートにおいて、モデルが先に思考せずに回答することがよくあります。何が役立つかは、JSONをどのように要求するかによって異なります。"
         },
         {
-          "headline": "ユーザー向けの進捗更新",
-          "detail": "Claude Sonnet 5.5は、ツール呼び出しの間に、直前に見つけたことと次に行うことについてユーザー向けのメモを書きます。1〜2文より長いメモは進捗更新のthinkingブロックとして返されます。それより短いコメントはtextのままです。"
+          "headline": "モデルのメモを表示する",
+          "detail": "各メモの要約をユーザーに表示するには、テキストを含む各thinkingブロックをレンダリングします。そのテキストを取得する方法は、思考のタイプによって異なります。 適応型思考： display (ruby: display; csharp, go: Display)を\"updates\"に設定し、anthropic-betaヘッダーでthinking-display-updates-2026-08-18ベータを送信します。"
+        },
+        {
+          "headline": "ツールを通じて正確なテキストを送信する",
+          "detail": "長いターンの途中で、コードスニペットや回答が必要な質問など、モデルがユーザーに正確なテキストを示す必要がある場合があります。その場合は、ユーザーにメッセージを送信するためのツールを与えてください。そのようなコンテンツにのみそのツールを使用するようモデルに指示してください。後でtools (csharp, go: Tools)リストが変わらないように、セッションの最初のリクエストでツールを宣言してください。"
+        },
+        {
+          "headline": "決まったタイミングでの更新を求める",
+          "detail": "「すべての調査結果を最終的なレスポンスまで保持する」のような、更新を控えさせる指示はすべて削除してください。その上で、決まったタイミングで更新が欲しい場合は、システムプロンプトでそう伝えてください。たとえば、最初のツール呼び出しの前にモデルがこれから行うことについての1行と、最後に短いまとめを求めます。モデルはこのような指示に従い、これらの更新はhuman-in-the-loopの作業で最も役立ちます。"
+        },
+        {
+          "headline": "長い無言の間にモデルにリマインドする",
+          "detail": "それでも長いツール呼び出しのターンが望む以上に長く無言になる場合は、ハーネスで更新を促すことができます。ユーザーにテキストも進捗状況の更新も送信しない連続したツール呼び出しステップをハーネスでカウントさせます。たとえば5回のように、いくつか連続した後、最新のツール結果の後に1ターン限りのリマインダーを追加します。次のようなテキストを使用して、ターンスコープのシステムメッセージ（ベータ版）として送信してください。"
         },
         {
           "headline": "チャットとナレッジワークにおけるツール使用",
@@ -518,21 +530,13 @@
         {
           "headline": "寛容なツール呼び出し処理",
           "detail": "Claude Sonnet 5.5は、Bashに対してbashのように、大文字・小文字のみが異なる名前で宣言済みのツールを呼び出すことがまれにあります。また、既知のパラメータをわずかに異なる名前で渡すこともあります。このような呼び出しを致命的なエラーとして扱うのではなく、ハーネスで次の2つの方法のいずれかで処理してください。 大文字・小文字が誤っていても、一致が明確な場合は呼び出しを受け入れる。"
-        },
-        {
-          "headline": "複雑な視覚的入力のためのツール",
-          "detail": "情報量の多いグラフや技術図面については、Claude Sonnet 5.5に画像の切り抜き、拡大、または画像に対するコード実行の手段を与えてください。このようなツールがあると、モデルはこれらの入力を著しく正確に読み取ります。グラフでは、ツールはすべてのエフォートレベルで役立ちます。技術図面では、highエフォート以上でのみ役立ち、xhighとmaxで最も効果があります。"
-        },
-        {
-          "headline": "セーフガードによる拒否",
-          "detail": "Claude Sonnet 5.5は、リクエストを拒否できる安全性分類器を実行しています。拒否はstopreason: \"refusal\"を含む通常のレスポンスとして届き、stopdetails.categoryが拒否カテゴリを示します。 cyber：マルウェアやエクスプロイトの開発など、サイバー上の危害を可能にする可能性のあるリクエスト。ソースコード内の脆弱性の発見は許可されています。"
         }
       ],
       "changes": {
         "label": "Sonnet 5→5.5",
         "sourceUrl": "https://platform.claude.com/docs/ja/models/sonnet-5-5/whats-new-sonnet-5-5.md",
-        "fetchedAt": "2026-11-12T01:45:18.379Z",
-        "contentHash": "63ed579a7713879e",
+        "fetchedAt": "2026-12-21T10:15:47.395Z",
+        "contentHash": "662ea106e599049a",
         "tips": [
           {
             "headline": "エフォートレベルが再調整されています",
@@ -540,11 +544,11 @@
           },
           {
             "headline": "ツール呼び出しの間のテキストは思考ブロックで返されます",
-            "detail": "ツール呼び出しの間で、1〜2文より長いメモは進捗更新のthinkingブロックとして返されます。短い発言はtextのままです。デフォルトのdisplay: \"omitted\"では、進捗更新ブロックのテキストは空になるため、それらのメモをユーザーにストリーミングしているアプリケーションは、エラーなしにツール呼び出しの間で無音になります。betweentoolsで事前の思考をオフにすると、テキストが返されます。"
+            "detail": "ツール呼び出しの間で、1〜2文より長いメモは進捗更新のthinkingブロックとして返されます。短い発言はtextのままです。デフォルトのdisplay: \"omitted\"では、進捗更新ブロックのテキストは空になります。それらのメモをユーザーにストリーミングしているアプリケーションは、エラーなしにそれらを表示しなくなります。"
           },
           {
             "headline": "セーフガードのカテゴリ",
-            "detail": "モデルのセーフガードは、5つのstopdetailsカテゴリでリクエストを拒否する場合があります。\"cyber\"は、リクエストがサイバー上の危害を可能にし得ることを意味します。\"bio\"は、生物学的な危害を可能にし得ることを意味します。\"frontierllm\"は、競合するAIモデルの開発を支援し得ることを意味します。"
+            "detail": "モデルのセーフガードは、5つのstopdetailsカテゴリでリクエストを拒否する場合があります。\"cyber\"は、リクエストがサイバー上の危害を可能にし得ることを意味します。\"bio\"は、生物学的な危害を可能にし得ることを意味します。\"frontierllm\"は、フロンティアAIの開発を加速し得る作業を含む可能性があることを意味します。"
           }
         ]
       }
@@ -552,7 +556,7 @@
     "sonnet-5": {
       "label": "Sonnet 5のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md",
-      "fetchedAt": "2026-11-12T01:45:18.654Z",
+      "fetchedAt": "2026-12-21T10:15:47.601Z",
       "contentHash": "9f875f0922bd9cce",
       "tips": [
         {
@@ -600,12 +604,12 @@
     "haiku-5-5": {
       "label": "Haiku 5.5のコツ",
       "sourceUrl": "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md",
-      "fetchedAt": "2026-11-12T01:45:19.094Z",
-      "contentHash": "5a975b535fdbd647",
+      "fetchedAt": "2026-12-21T10:15:47.775Z",
+      "contentHash": "fc190e65a0beab81",
       "tips": [
         {
           "headline": "エフォートを使用して思考を制御する",
-          "detail": "「effort」（エフォート）は、Claude Haiku 5.5がどの程度思考するかを制御する主要な手段です。これはClaude Haiku 4.5で使用されていた思考予算（budgettokens）に代わるものであるため、引き継ぐべき古い設定はありません。独自の評価で、以下のレベルのうち2つか3つを比較してください： lowは最も安価で高速なレベルです。チャット、短いツールタスク、シンプルで大量のリクエストに使用してください。"
+          "detail": "「effort」（エフォート）は、Claude Haiku 5.5がどの程度思考するかを制御する主要な手段です。Claude Haiku 4.5では代わりに思考予算（budgettokens）を使用するため、引き継ぐべきエフォート設定はありません。Claude Haiku 5.5では、budgettokensを設定したリクエストは400エラーを返します。"
         },
         {
           "headline": "正確な検索結果",
@@ -613,7 +617,7 @@
         },
         {
           "headline": "JSON出力と独自のツールで適応型思考を使用する",
-          "detail": "思考がオフの場合、構造化出力でJSON出力も要求すると、Claude Haiku 5.5は必要なツール呼び出しをスキップすることがあります。"
+          "detail": "思考がオフの場合、構造化出力でJSON出力も要求すると、Claude Haiku 5.5は必要なツール呼び出しをスキップする可能性があります。"
         },
         {
           "headline": "長いエージェントプロンプトでの早期停止を防ぐ",
@@ -639,8 +643,8 @@
       "changes": {
         "label": "Haiku 4.5→5.5",
         "sourceUrl": "https://platform.claude.com/docs/ja/models/haiku-5-5/whats-new-haiku-5-5.md",
-        "fetchedAt": "2026-11-12T01:45:19.412Z",
-        "contentHash": "3a7085b2a9268a0d",
+        "fetchedAt": "2026-12-21T10:15:48.012Z",
+        "contentHash": "e84797ec06d90119",
         "tips": [
           {
             "headline": "応答が思考ブロックで始まる場合があります",

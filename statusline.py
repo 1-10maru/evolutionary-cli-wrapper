@@ -467,7 +467,7 @@ _STATUSLINE_DICT = json.loads(r'''
     {
       "name": "auto-best-practices",
       "source": "https://code.claude.com/docs/en/best-practices",
-      "fetched": "2026-11-02",
+      "fetched": "2026-12-21",
       "entries": [
         {
           "headline": "Claude Code in the cloud",
@@ -491,16 +491,16 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "To let commands run safely without you approving each one, new terminal and VS Code sessions start in [auto mode](/docs/en/permission-modes#eliminate-prompts-with-auto-mode), where a classifier reviews anything risky before it runs.",
+          "headline": "To let commands run without you approving each one, new terminal and VS Code sessions start in [auto mode](/docs/en/permission-modes#eliminate-prompts-with-auto-mode).",
           "tier": 1,
           "category": "permissions",
           "before": null,
           "after": null
         },
         {
-          "headline": "To keep your main conversation focused while independent work happens in parallel, Claude delegates to subagents and checks in only when it has to.",
+          "headline": "To keep your main conversation focused while independent work happens in parallel, Claude can delegate to [subagents](/docs/en/sub-agents).",
           "tier": 1,
-          "category": "verification",
+          "category": "exploration",
           "before": null,
           "after": null
         },
@@ -736,14 +736,14 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "As a Stop hook: a [`Stop` hook](/docs/en/hooks#stop) runs your script whenever Claude tries to end its turn, and sends Claude back to work if the script exits with code 2. This one is enforced by Claude Code (the harness), so the turn doesn’t end until the typecheck passes or the [block limit](/docs/en/hooks#stop-input) is reached. There’s an [example further down](#enforce-the-check-with-a-stop-hook).",
+          "headline": "As a Stop hook: a [`Stop` hook](/docs/en/hooks#stop) runs your script whenever Claude tries to end its turn, and sends Claude back to work if the script exits with code 2. This one is enforced by Claude Code (the harness), with exceptions such as the [block limit](/docs/en/hooks#stop-input) and [structured output that matches your schema](/docs/en/hooks#stop-decision-control). There’s an [example further down](#enforce-the-check-with-a-stop-hook).",
           "tier": 2,
           "category": "verification",
           "before": null,
           "after": null
         },
         {
-          "headline": "By someone who didn’t write the code: in the terminal, [`/code-review`](/docs/en/code-review-local) reviews the diff in a fresh subagent that never saw your conversation. It isn’t swayed by the reasoning that produced the code.",
+          "headline": "By someone who didn’t write the code: in the terminal, [`/code-review`](/docs/en/code-review-local) reviews the diff in a fresh subagent that hasn’t seen your conversation.",
           "tier": 1,
           "category": "exploration",
           "before": null,
@@ -778,14 +778,14 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "The `Read` rule _does_ catch `cat .env`, because Claude Code recognizes the [common file-reading commands](/docs/en/permissions#read-and-edit).",
+          "headline": "Claude Code also applies the `Read` rule to [some Bash commands](/docs/en/permissions#what-read-and-edit-rules-cover), such as `cat .env`.",
           "tier": 1,
           "category": "permissions",
           "before": null,
           "after": null
         },
         {
-          "headline": "It won’t catch a script that opens the file.",
+          "headline": "The rule doesn’t apply to a script that opens the file.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -799,7 +799,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "[Managed settings](/docs/en/managed-settings) belong to the organization. They come from the admin console, MDM, or a `managed-settings.json` file, and no personal settings file can override them, which makes them the only place for a security team’s policy. If you are the person who sets them, see [Set up Claude Code for your organization](/docs/en/admin-setup).",
+          "headline": "[Managed settings](/docs/en/managed-settings) belong to the organization. They come from the admin console, MDM, or a `managed-settings.json` file, and they’re the place for a security team’s policy. For their limits, see [What a developer can change](/docs/en/managed-settings#what-a-developer-can-change). If you are the person who sets them, see [Set up Claude Code for your organization](/docs/en/admin-setup).",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -820,7 +820,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "It delegates work to subagents when it sees a reason to.",
+          "headline": "It decides whether to delegate work to subagents.",
           "tier": 1,
           "category": "exploration",
           "before": null,
@@ -890,7 +890,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "Save `max` for a hard problem you want Claude to work through without you, like hunting for a security vulnerability. On ordinary tasks it tends to overthink, so you pay more for an answer that may be no better than `high` would have given you.",
+          "headline": "Save `max` for a hard problem you want Claude to work through without you, like hunting for a security vulnerability. On ordinary tasks it tends to overthink, so the answer costs more and may be no better than `high` would have given you.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -904,14 +904,14 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "Broad codebase searches go to the built-in Explore agent.",
+          "headline": "It can send broad codebase searches to the built-in Explore agent.",
           "tier": 2,
           "category": "exploration",
           "before": null,
           "after": null
         },
         {
-          "headline": "Side tasks get [forked](/docs/en/sub-agents#fork-the-current-conversation) while fork mode is on (the default).",
+          "headline": "It can [fork](/docs/en/sub-agents#fork-the-current-conversation) side tasks while fork mode is on (the default).",
           "tier": 2,
           "category": "exploration",
           "before": null,
@@ -967,13 +967,6 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "Check `/usage` to see what share of your usage each subagent type takes, so you can tell which ones are earning their cost.",
-          "tier": 1,
-          "category": "verification",
-          "before": null,
-          "after": null
-        },
-        {
           "headline": "Give a custom subagent in `.claude/agents/` only `tools: Read, Grep, Glob`. Now it’s a reviewer that can’t edit anything, and that limit is enforced by Claude Code rather than requested in a prompt.",
           "tier": 1,
           "category": "exploration",
@@ -988,28 +981,28 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "[`--bare`](/docs/en/headless#start-faster-with-bare-mode) skips hooks, skills, plugins, MCP servers, and `CLAUDE.md` files, the repo’s as well as the machine’s, so the run does the same thing wherever it runs. It also never touches your claude.ai login: auth comes from `ANTHROPIC_API_KEY`, an `apiKeyHelper` in the file you pass with `--settings`, or your cloud provider’s credentials.",
+          "headline": "In a local terminal session, `/rewind`, or `Esc` twice on an empty prompt, opens the [rewind menu](/docs/en/checkpointing#rewind-and-summarize). There you roll the code, the conversation, or both back to an earlier prompt. That makes it low-risk to try the bolder approach first and rewind if it doesn’t work out. The same menu can also summarize part of the conversation when it has gone stale.",
+          "tier": 2,
+          "category": "verification",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "[`--bare`](/docs/en/headless#start-faster-with-bare-mode) skips your hooks, skills, MCP servers, and `CLAUDE.md` files from the repo and your home directory. Set `ANTHROPIC_API_KEY`, pass an [`apiKeyHelper`](/docs/en/settings-reference#apikeyhelper) in the `--settings` file, or use your cloud provider’s credentials, because bare mode doesn’t use your claude.ai login.",
           "tier": 1,
           "category": "general",
           "before": null,
           "after": null
         },
         {
-          "headline": "When you exit an unnamed worktree session, Claude Code [removes the worktree](/docs/en/worktrees#clean-up-worktrees) if there’s nothing in it. For a named session, or one with changes, it asks what to do.",
+          "headline": "When you exit an unnamed worktree session, Claude Code [can remove a worktree it created with git](/docs/en/worktrees#clean-up-worktrees) if `git status` is clean and there are no new commits. Otherwise, or if you named the session with [`-n` or `/rename`](/docs/en/sessions#name-your-sessions), Claude Code asks first.",
           "tier": 2,
           "category": "general",
           "before": null,
           "after": null
         },
         {
-          "headline": "Subagent worktrees disappear when the subagent finishes without changes.",
-          "tier": 1,
-          "category": "exploration",
-          "before": null,
-          "after": null
-        },
-        {
-          "headline": "Subagent and background-session worktrees that do get left behind are swept once they’re older than `cleanupPeriodDays` and hold no work.",
+          "headline": "Subagent and background-session worktrees that get left behind [can be removed automatically](/docs/en/worktrees#clean-up-subagent-and-background-session-worktrees) once they’re older than `cleanupPeriodDays` and hold no work.",
           "tier": 1,
           "category": "exploration",
           "before": null,
@@ -1062,17 +1055,24 @@ _STATUSLINE_DICT = json.loads(r'''
     {
       "name": "auto-slash-commands",
       "source": "https://code.claude.com/docs/en/commands",
-      "fetched": "2026-11-02",
+      "fetched": "2026-12-21",
       "entries": [
         {
-          "headline": "/add-dir — Add a working directory for file access during the current session.",
+          "headline": "/access — Open a read-only list of the verification programs your account is in, such as the Cyber Verification Program.",
           "tier": 2,
           "category": "general",
           "before": null,
           "after": null
         },
         {
-          "headline": "/advisor — Enable or disable the advisor tool, which consults a second model for guidance at key moments during a task.",
+          "headline": "/add-dir — Add a working directory for file access.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/advisor — The advisor is deprecated and turns off starting in January 2027.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1149,7 +1149,14 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/btw — Ask a side question about the current session without adding to the conversation.",
+          "headline": "/btw — Ask a side question about the current session without adding to the conversation",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/buddy — From December 15 through January 3 UTC, hatch or pick a virtual pet that sits beside the message box.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1170,6 +1177,13 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
+          "headline": "/changelog — Browse and search the release notes for each version.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
           "headline": "/chrome — Configure Claude in Chrome settings",
           "tier": 3,
           "category": "general",
@@ -1178,6 +1192,13 @@ _STATUSLINE_DICT = json.loads(r'''
         },
         {
           "headline": "/claude-api — Load Claude API and Managed Agents reference material for your project’s language.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/claude-approvals — Edit, explain, or tune a Claude Approvals policy file or classifier.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1219,7 +1240,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/config — Open the Settings interface to adjust theme, model, output style, and other preferences.",
+          "headline": "/config — Open the Settings interface to adjust preferences.",
           "tier": 3,
           "category": "general",
           "before": null,
@@ -1275,14 +1296,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/design-login — Authorize design-system access for /design-sync with your claude.ai account.",
-          "tier": 2,
-          "category": "general",
-          "before": null,
-          "after": null
-        },
-        {
-          "headline": "/design-sync — Convert your repo’s React design system and upload it to Claude Design, so designs it produces use your real components.",
+          "headline": "/design-sync — Publish your repo’s React design system to claude.ai as a Design System artifact.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1312,6 +1326,13 @@ _STATUSLINE_DICT = json.loads(r'''
         {
           "headline": "/effort — Set the effort level: low to xhigh, max, or auto; status prints it.",
           "tier": 1,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/eval-builder — Test /code-review on your repository’s past bugs and tune REVIEW.md from the results, or test a Claude Approvals custom classifier.",
+          "tier": 2,
           "category": "general",
           "before": null,
           "after": null
@@ -1499,6 +1520,20 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
+          "headline": "/motion — Make a new animation from your brief as a Claude Motion artifact, for example /motion an explainer of how our deploy pipeline works.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/notifications — List this session’s notifications, such as an expiring login or an MCP server that needs sign-in.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
           "headline": "/output-style — List output styles or switch to one, for example /output-style concise.",
           "tier": 2,
           "category": "general",
@@ -1520,7 +1555,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/plan — Enter plan mode directly from the prompt.",
+          "headline": "/plan — Have Claude write a plan before it starts the work, in plan mode or a sidebar.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1555,7 +1590,14 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/privacy-settings — View and update your privacy settings.",
+          "headline": "/privacy-settings — View and update your privacy settings or get a link to them on claude.ai.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/project — Set the claude.ai Project for this session’s usage reports.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1577,13 +1619,6 @@ _STATUSLINE_DICT = json.loads(r'''
         },
         {
           "headline": "/recap — Generate a one-line summary of the current session on demand.",
-          "tier": 2,
-          "category": "general",
-          "before": null,
-          "after": null
-        },
-        {
-          "headline": "/release-notes — View the changelog in an interactive version picker.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1709,6 +1744,20 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
+          "headline": "/ship — Commit and push your work where /ship can, open a GitHub, GitLab, Bitbucket, or Azure DevOps pull request if your branch has none, then review the change.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/ship — Alias for /code-review",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
           "headline": "/simplify — Review the changed code for cleanup opportunities and apply the fixes.",
           "tier": 2,
           "category": "general",
@@ -1758,7 +1807,14 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/stickers — Order Claude Code stickers",
+          "headline": "/steward — Watch your open pull request on GitHub, GitLab, Bitbucket, or Azure DevOps in this session and push fixes for review feedback and failing checks.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/stickers — Check Claude Code sticker availability",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1773,6 +1829,13 @@ _STATUSLINE_DICT = json.loads(r'''
         },
         {
           "headline": "/subtask — Spawn a forked subagent: a background subagent that inherits the full conversation and works on the task while you keep working.",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/tags — Choose up to five of your admin’s tags for this session’s usage reports.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1814,7 +1877,7 @@ _STATUSLINE_DICT = json.loads(r'''
           "after": null
         },
         {
-          "headline": "/tui — Set the terminal UI renderer and relaunch into it with your conversation intact.",
+          "headline": "/tui — Set the terminal UI renderer and relaunch into it.",
           "tier": 2,
           "category": "general",
           "before": null,
@@ -1885,6 +1948,13 @@ _STATUSLINE_DICT = json.loads(r'''
         },
         {
           "headline": "/web-setup — Connect your GitHub account for cloud sessions using your local gh CLI credentials",
+          "tier": 2,
+          "category": "general",
+          "before": null,
+          "after": null
+        },
+        {
+          "headline": "/whiteboard — Make a new whiteboard from your brief as a Claude Whiteboards artifact, for example /whiteboard a service map of the checkout flow.",
           "tier": 2,
           "category": "general",
           "before": null,
